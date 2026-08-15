@@ -1,0 +1,42 @@
+@model BaleMessenger.Models.SendMessageViewModel
+
+<h2>Send Message</h2>
+
+<form asp-controller="Message"
+      asp-action="Index"
+      method="post">
+
+    <div>
+        <label asp-for="Recipient">Recipient</label>
+        <input asp-for="Recipient" />
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Message">Message</label>
+        <textarea asp-for="Message"></textarea>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Image">Image URL</label>
+        <input asp-for="Image" />
+    </div>
+
+    <br />
+
+    <button type="submit">
+        Send
+    </button>
+</form>
+
+@if (ViewBag.Result != null)
+{
+    <hr />
+
+    <h3>Result</h3>
+
+    <p>@ViewBag.Result</p>
+}
